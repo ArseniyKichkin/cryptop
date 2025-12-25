@@ -1,0 +1,26 @@
+.inputBox input {
+    width: 250px;
+    padding: 1.5px 1.5px;
+    margin-bottom: 0.5rem;
+    background: var(--primary-color-gray);
+    border: 2px solid var(--input-border);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+.inputBox input {
+    width: 250px;
+    padding: 1.5px 1.5px;
+    background: var(--primary-color-gray);
+    border: 2px solid var(--input-border);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+.inputBox input::placeholder {
+    color: var(--placeholder-color);
+}

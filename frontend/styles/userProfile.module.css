@@ -1,0 +1,211 @@
+:root {
+    --primary-color: #000000;
+    --max-height: 200px;
+    --pointer-color: red;
+    --gray-main: #322F36;
+    --primary-color-gray: #AAAAAA;
+    --secondary-color-gray: #2b2b2b;
+    --placeholder-color: #161616;
+    --container-height: 160px;
+    --text-color:  #000000;
+    --text-color-admin: #000000;
+    --max-width: 1200px;
+    --footer-height: 150px;
+    --button-font-weight: 600;
+    --form-border: #2d60b7;
+    --input-border: #4a5568;
+    --input-focus: #63b3ed;
+    --button-primary: #4a5568;
+    --list-item: #6b7fa0;
+    --button-hover: #a8b5c9;
+    --button-secondary: #718096;
+    --form-shade: rgba(0, 0, 0, 0.3);
+    --button-focus-shade: rgba(99, 179, 237, 0.1);
+    --button-hover-shade: rgba(0, 0, 0, 0.2);
+    --transition-duration: 0.5s;
+}
+
+[data-theme="dark"] {
+    --primary-color: #ffffff;
+    --text-color: hsl(0, 0%, 100%);
+      --text-color-admin: hsl(0, 0%, 100%);
+      --placeholder-color: #dbdbdb;
+      --primary-color-gray: #555555;
+      --form-border: #2d3748;
+      --input-border: #4a5568;
+  }
+  
+
+main {
+    flex: 1;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.greeting {
+    margin: 0rem 0rem 0.5rem 0.5rem;
+    color: var(--text-color);
+}
+
+.userInfoBar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--primary-color);
+}
+
+.assetsListHeader {
+    color: var(--text-color);
+}
+
+.logout {
+    display: flex;
+    align-items: center;
+    right: 1rem;
+    padding: 0.5rem 0.5rem;
+    background: var(--button-primary);
+    border: none;
+    border-radius: 50px;
+    color: hsl(0, 0%, 100%);
+    transition: all var(--transition-duration) ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.logout:hover {
+    background: var(--button-secondary);
+    color: hsl(0, 0%, 100%);
+    transform: translateY(-2px);
+}
+
+.showUserTotalAssets {
+    margin: 0.5rem 0rem 0rem 0.5rem;
+    color: var(--text-color);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    transition: background-color var(--transition-duration) ease,
+                color var(--transition-duration) ease,
+                border-color var(--transition-duration) ease,
+                box-shadow var(--transition-duration) ease;
+}
+
+.scroll {
+    flex: 1;
+    min-height: 100px;
+    max-height: 230px;
+    overflow-y: auto;
+}
+
+.scroll::-webkit-scrollbar 
+{
+    width: 10px;
+}
+
+.scroll::-webkit-scrollbar-track {
+    background: var(--button-secondary);
+    border-radius: 10px;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+    background-color: var(--button-primary);
+    border-radius: 10px;
+    border: 2px solid var(--button-secondary);
+    transition: background 0.2s ease;
+}
+
+.scroll::-webkit-scrollbar-thumb:hover {
+    background-color: var(--button-hover);
+}
+
+.pairsListHeader {
+    color: var(--text-color);
+}
+
+body {
+    background: var(--primary-color);
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.assetString {
+    padding: 1rem 1.5rem;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    background-color: var(--list-item);
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid var(--form-border);
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 2px 8px var(--form-shade);
+    transition: all 0.3s ease;
+    height: 3rem;
+}
+
+.assetActions {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    margin-left: auto;
+}
+
+
+
+.assetString:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--form-shade);
+}
+
+.assetString:last-child {
+    margin-bottom: 0;
+}
+
+.assetInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.assetName {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.assetAmount {
+    font-size: 0.95rem;
+    color: var(--secondary-color-gray);
+    font-weight: 500;
+}
+
+.buyAsset {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+}
+
+.buyAsset:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+}
+
+.sellAsset {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+}
+
+.sellAsset:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+}

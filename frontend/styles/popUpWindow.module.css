@@ -1,0 +1,228 @@
+.popUpOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popUpContent {
+    background: var(--gray-main);
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    height: 1000px;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.popUpHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    color: white;
+}
+
+.closeButton {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.inputSection {
+    margin-bottom: 1rem;
+}
+
+.inputSection label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: white
+}
+
+.inputSection input,
+.inputSection select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.pairInfo {
+    color: white;
+}
+
+.popUpActions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+}
+
+.scroll::-webkit-scrollbar 
+{
+    width: 10px;
+}
+
+.scroll::-webkit-scrollbar-track {
+    background: var(--button-secondary);
+    border-radius: 10px;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+    background-color: var(--button-primary);
+    border-radius: 10px;
+    border: 2px solid var(--button-secondary);
+    transition: background 0.2s ease;
+}
+
+.scroll::-webkit-scrollbar-thumb:hover {
+    background-color: var(--button-hover);
+}
+
+.pairsListHeader {
+    color: var(--text-color);
+}
+
+.pairsList {
+    color: var(--text-color);
+    padding: 1rem 1.5rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--list-item);
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid var(--form-border);
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 2px 8px var(--form-shade);
+    transition: all 0.3s ease;
+    height: 3rem;
+}
+
+.label {
+    color: white;
+}
+
+.assetSymbol {
+    color: white;
+}
+
+.priceInfo {
+    color: white;
+}
+
+.actionButtons {
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+}
+
+.buyButton, .sellButton, .cancelButton {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 80px;
+}
+
+.buyButton {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+}
+
+.buyButton:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+}
+
+.sellButton {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+}
+
+.sellButton:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+}
+
+.cancelButton:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+}
+
+.amountInput input {
+
+    margin-bottom: 1.5rem;
+    width: 80%;
+    padding: 2px;
+    background: var(--primary-color-gray);
+    border: 2px solid var(--input-border);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+.amountInput input::placeholder {
+    color: var(--placeholder-color);
+}
+
+.pairCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--form-shade);
+}
+
+.pairCard {
+    padding: 1rem 1.5rem;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    background-color: var(--list-item);
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid var(--form-border);
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 2px 8px var(--form-shade);
+    transition: all 0.3s ease;
+    height: 3rem;
+}
+
+.pairCard.selected {
+    border-color: #ec682b; 
+    border-width: 2px;
+    box-shadow: 0 2px 8px var(--form-shade);
+    transform: none;
+}
+
+.pairInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.pairName {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.pairId {
+    font-size: 0.95rem;
+    color: var(--secondary-color-gray);
+    font-weight: 500;
+}

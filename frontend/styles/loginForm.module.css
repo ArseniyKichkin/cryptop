@@ -1,0 +1,73 @@
+:root {
+    --primary-color: #ffffff;
+    --max-height: 200px;
+    --pointer-color: red;
+    --gray-main: white;
+    --primary-color-gray: #AAAAAA;
+    --container-height: 160px;
+    --text-color:  #000000;
+    --text-color-admin: #000000;
+    --max-width: 1200px;
+    --footer-height: 150px;
+    --button-font-weight: 600;
+    --form-border: #2d60b7;
+    --input-border: #4a5568;
+    --input-focus: #63b3ed;
+    --button-primary: #4a5568;
+    --button-hover: #a8b5c9;
+    --button-secondary: #718096;
+    --form-shade: rgba(0, 0, 0, 0.3);
+    --button-focus-shade: rgba(99, 179, 237, 0.1);
+    --button-hover-shade: rgba(0, 0, 0, 0.2);
+    --transition-duration: 0.5s;
+}
+
+[data-theme="dark"] {
+    --primary-color: #000000;
+    --text-color: hsl(0, 0%, 100%);
+      --text-color-admin: hsl(0, 0%, 100%);
+      --gray-main: white;
+      --primary-color-gray: #555555;
+      --form-border: #2d3748;
+      --input-border: #4a5568;
+  }
+
+.loginFormHeader {
+    color: white;
+}
+
+.loginForm {
+    background: var(--gray-main);
+    color: white;
+    border-radius: 6px;
+    padding: 24px;
+    box-shadow: 0 4px 20px var(--form-shade);
+    backdrop-filter: blur(10px);
+    width: 300px;
+    height: 50vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.inputBox input {
+    margin-bottom: 1.5rem;
+    width: 100%;
+    padding: 2px;
+    background: var(--primary-color-gray);
+    border: 2px solid var(--input-border);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+.inputBox input::placeholder {
+    color: var(--placeholder-color);
+}
+
+.submitButtons {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.75rem;
+}

@@ -1,0 +1,64 @@
+.pairsSearchForm {
+    background: var(--gray-main);
+    color: white;
+    border-radius: 6px;
+    padding: 24px;
+    box-shadow: 0 4px 20px var(--form-shade);
+    backdrop-filter: blur(10px);
+    width: 300px;
+    height: 20vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.inputBox input {
+    margin-bottom: 1.5rem;
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: var(--primary-color-gray);
+    border: 2px solid var(--input-border);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+button {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0.5rem;
+    background: var(--button-primary);
+    border: none;
+    border-radius: 50px;
+    color: hsl(0, 0%, 100%);
+    transition: all var(--transition-duration) ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.searchSection {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+button:hover {
+    background: var(--button-secondary);
+    color: hsl(0, 0%, 100%);
+    transform: translateY(-2px);
+}
+
+.inputBox input {
+    width: 250px;
+    padding: 1.5px 1.5px;
+    background: var(--primary-color-gray);
+    border: 2px solid var(--input-border);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+.inputBox input::placeholder {
+    color: var(--placeholder-color);
+}
