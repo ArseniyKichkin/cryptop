@@ -1,41 +1,3 @@
-:root {
-    --primary-color: #000000;
-    --max-height: 200px;
-    --pointer-color: red;
-    --gray-main: #322F36;
-    --primary-color-gray: #AAAAAA;
-    --secondary-color-gray: #2b2b2b;
-    --placeholder-color: #161616;
-    --container-height: 160px;
-    --text-color:  #000000;
-    --text-color-admin: #000000;
-    --max-width: 1200px;
-    --footer-height: 150px;
-    --button-font-weight: 600;
-    --form-border: #2d60b7;
-    --input-border: #4a5568;
-    --input-focus: #63b3ed;
-    --button-primary: #4a5568;
-    --list-item: #6b7fa0;
-    --button-hover: #a8b5c9;
-    --button-secondary: #718096;
-    --form-shade: rgba(0, 0, 0, 0.3);
-    --button-focus-shade: rgba(99, 179, 237, 0.1);
-    --button-hover-shade: rgba(0, 0, 0, 0.2);
-    --transition-duration: 0.5s;
-}
-
-[data-theme="dark"] {
-    --primary-color: #ffffff;
-    --text-color: hsl(0, 0%, 100%);
-      --text-color-admin: hsl(0, 0%, 100%);
-      --placeholder-color: #dbdbdb;
-      --primary-color-gray: #555555;
-      --form-border: #2d3748;
-      --input-border: #4a5568;
-  }
-  
-
 main {
     flex: 1;
     display: flex;
@@ -45,13 +7,20 @@ main {
 
 .greeting {
     margin: 0rem 0rem 0.5rem 0.5rem;
-    color: var(--text-color);
+
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+    color: transparent;
 }
 
 .userInfoBar {
     width: 100%;
     display: flex;
     align-items: center;
+    padding-right: 1rem;
     justify-content: space-between;
     background-color: var(--primary-color);
 }
@@ -61,17 +30,17 @@ main {
 }
 
 .logout {
-    display: flex;
-    align-items: center;
-    right: 1rem;
-    padding: 0.5rem 0.5rem;
-    background: var(--button-primary);
-    border: none;
-    border-radius: 50px;
-    color: hsl(0, 0%, 100%);
-    transition: all var(--transition-duration) ease;
-    position: relative;
-    overflow: hidden;
+    /* padding: 1rem 1rem; */
+    color: #fff;
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 25px;
+    background: #ff4820;
+    border-radius: 5px;
+    border: 0;
+    outline: none;
+    cursor: pointer;
 }
 
 .logout:hover {

@@ -215,7 +215,6 @@ func main() {
 
 	fmt.Println("Server starting on http://localhost:8081")
 	fmt.Println("Open http://localhost:8081/ in your browser")
-	fmt.Println("password: ", hashPassword("lp_pass"))
 	if err := http.ListenAndServe(":8081", routeHandler); err != nil {
 		log.Fatal("Server error:", err)
 	}

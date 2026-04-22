@@ -11,7 +11,7 @@ export function AdminCheck({ children }: { children: JSX.Element }) {
     }
 
     if (user.role !== "admin") {
-        return <Navigate to="/user" replace />;
+        return <Navigate to="/forbidden" replace />;
     }
 
     return children;

@@ -1,11 +1,23 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
-module.exports = {
-    entry: "./src/index.tsx",
-    mode: 'production',
-    devtool: 'inline-source-map',
-    devServer: {
+
+
+module.exports = (env, argv) => {
+
+  const isDev = argv.mode === 'development';
+  return {
+
+    entry: path.resolve(__dirname, 'src', 'index.tsx'),
+    output: {
+      path: path.resolve(__dirname, 'dist'),
+      filename: isDev ? 'bundle.js' : 'bundle.[contenthash].js',
+      clean: true
+  },
+    mode: isDev ? 'development' : 'production',
+    devtool: isDev ? 'inline-source-map' : false,
+    devServer: isDev ? {
         port: 8080,
         historyApiFallback: true,
         proxy: [
@@ -16,7 +28,7 @@ module.exports = {
               secure: false
             }
           ],
-    },
+    } : undefined,
     module: {
         rules: [
             {
@@ -27,7 +39,7 @@ module.exports = {
             {
                 test: /\.css$/i,
                 use: [
-                    'style-loader',
+                    isDev ? 'style-loader' : MiniCssExtractPlugin.loader,
                     {
                       loader: 'css-loader',
                       options: {
@@ -38,6 +50,10 @@ module.exports = {
                     },
                   ],
             },
+            {
+              test: /\.png/,
+              type: 'asset/resource',
+            },
         ],
     },
     resolve: {
@@ -45,17 +61,14 @@ module.exports = {
     },
     plugins: [
         new HtmlWebpackPlugin({
-        //  template: './public/index.html',
-        //  inject: 'body'
-          template: "./public/index.html",
-          filename: "index.html"
-        })
+          template: path.resolve(__dirname, 'public', 'index.html')
+        }),
+        !isDev &&
+        new MiniCssExtractPlugin({
+          filename: '[name].[contenthash].css',
+        }),
       ],
-    output: {
-        path: path.resolve(__dirname, 'dist'),
-        filename: 'bundle.js',
-        clean: true,
-        //publicPath: '/',
-    },
-}
+    }
+    }
+
 

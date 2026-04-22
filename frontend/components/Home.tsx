@@ -5,23 +5,23 @@ import { useState } from "react";
 import ThemeSwitcher from "./ThemeSwitcher";
 import LoginForm from "./LoginForm";
 import styles from "../styles/home.module.css"
-import RegisterPopUp from "./RegisterPopUp";
+import { addNotification } from "../store/notifications/notifications";
 import { usersAPI } from "../features/users/usersAPI";
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from "../hooks";
 import { loginSuccess } from "../store/logged-in-user/logged-in-user";
+import SignUpForm from "./SignUpForm";
 
 
 export default function Home() {
-    const [isPopUpOpen, setIsPopUpOpen ] = useState(false) 
+    const [isPopUpOpen, setIsPopUpOpen ] = useState(false)
     const user = useAppSelector(state => state.loggedInUser)
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
-    
+
     const handleLogin = async (login: string, password: string) => {
         try {
             const response = await usersAPI.login(login, password);
-            console.log("datais ", response.user);
             
             if (response.user.role == "user") {
                 navigate(`/user/`);
@@ -31,13 +31,15 @@ export default function Home() {
             } else if (response.user.role == "liquidity-provider") {
                 navigate(`/liquidity-provider/`)
             }
-            dispatch(loginSuccess(response.user))
-            console.log("loggin in user: ", user);
-            
+            dispatch(loginSuccess(response.user))            
             
         } catch (error) {
-            console.error("Login failed:", error);
-            alert("Ошибка входа");
+            dispatch(addNotification({
+                id: Date.now().toString(),
+                message: error.message,
+                type: "error"
+             }));
+             
         }
         
     }
@@ -60,14 +62,21 @@ export default function Home() {
                 <ThemeSwitcher></ThemeSwitcher>
             </Header>
             <main className={styles.main}>
-                <LoginForm onSubmit={handleLogin}>
+                {!isPopUpOpen && 
+                    <LoginForm onSubmit={handleLogin}>
                     <div className={styles.submitButtons}>
                         <button type="submit"  className="submit-button">Войти</button>
                         <button onClick={() => {handleOpenPopUp()}} className="submit-button">Создать аккаунт</button>
                     </div>
                 </LoginForm>
-                <RegisterPopUp isOpen={isPopUpOpen} onClose={onClose} onSubmit={onSubmit}></RegisterPopUp>
+                }
+                
+                
             </main>
+            {isPopUpOpen &&
+                <SignUpForm onSubmit={onSubmit} onClose={onClose}></SignUpForm>
+            }
+
             <Footer></Footer>
             </React.Fragment>
     );

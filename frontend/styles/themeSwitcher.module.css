@@ -1,16 +1,15 @@
 .themeToggle {
-    display: flex;
-    align-items: center;
-    right: 0rem;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    background: var(--button-primary);
-    border: none;
-    border-radius: 50px;
-    color: var(--text-color);
-    transition: all var(--transition-duration) ease;
-    position: relative;
-    overflow: hidden;
+    padding: 1rem 1rem;
+    color: #fff;
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 25px;
+    background: var(--primary-color-gray);
+    border-radius: 5px;
+    border: 0;
+    outline: none;
+    cursor: pointer;
 }
 
 
@@ -42,4 +41,38 @@ button:hover {
     background: var(--button-secondary);
     color: var(--text-color);
     transform: translateY(-2px);
+}
+
+@media screen and (max-width: 1050px) {
+    .themeToggle {
+        padding: 2rem 2rem;
+        color: #fff;
+        font-family: var(--font-family);
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 25px;
+        background: var(--primary-color-gray);
+        border-radius: 5px;
+        border: 0;
+        outline: none;
+        cursor: pointer;
+    }
+
+    .themeIcon {
+        font-size: 60px;
+    }
+
+    .themeToggle {
+        padding: 2rem 2rem;
+        color: #fff;
+        font-family: var(--font-family);
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 25px;
+        background: var(--primary-color-gray);
+        border-radius: 15px;
+        border: 0;
+        outline: none;
+        cursor: pointer;
+    }
 }

@@ -24,16 +24,17 @@
 }
 
 button {
-    display: flex;
-    align-items: center;
-    padding: 0.5rem 0.5rem;
-    background: var(--button-primary);
-    border: none;
-    border-radius: 50px;
-    color: hsl(0, 0%, 100%);
-    transition: all var(--transition-duration) ease;
-    position: relative;
-    overflow: hidden;
+    /* padding: 1rem 1rem; */
+    color: #fff;
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 25px;
+    background: #ff4820;
+    border-radius: 5px;
+    border: 0;
+    outline: none;
+    cursor: pointer;
 }
 
 .searchSection {

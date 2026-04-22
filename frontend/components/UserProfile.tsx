@@ -18,6 +18,7 @@ import { RootState } from "../store";
 import { setPairs } from "../store/pairs/pairs";
 import { pairsAPI } from "../features/pairs/pairsAPI";
 import { PairCard } from "./PairCard";
+import ChatComponent from "./ChatComponent";
 
 export default function UserProfile() {
     const [searchParams] = useSearchParams();
@@ -59,7 +60,7 @@ export default function UserProfile() {
     }
 
     const handleSellAsset = async (pairID: number, amount: number) => {        
-        try {const response = await usersAPI.authFetch(`http://158.160.181.151:8081/api/sell-asset`, {
+        try {const response = await usersAPI.authFetch(`/api/sell-asset`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -197,6 +198,7 @@ export default function UserProfile() {
                     onSell={isSellMode ? handleSellAsset : null}
                     >
                 </BuyAssetPopUp>
+                <ChatComponent></ChatComponent>
             </main>
             <Footer></Footer>
             </React.Fragment>

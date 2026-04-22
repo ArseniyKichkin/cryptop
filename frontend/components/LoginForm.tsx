@@ -20,8 +20,6 @@ export default function LoginForm ({children, onSubmit}: LoginFormProps) {
             <h1 className={styles.loginFormHeader}>Вход</h1>
             <div className={styles.inputBox}>
                 <input type="text" onChange={(e) => setLogin(e.target.value)} placeholder="Имя пользователя" required></input>
-            </div>
-            <div className={styles.inputBox}>
                 <input type="password" onChange={(e) => setPassword(e.target.value)} placeholder="Пароль" required></input>
             </div>
             {children}                    

@@ -21,10 +21,10 @@ import { onDelete } from "../services/handleDeletePair";
 import EditUser from "./PopUpWindow";
 import { setFoundUser } from "../store/foundUser/foundUser";
 import { useNavigate } from "react-router-dom";
+import Greeting from "./Greeting";
 
 export default function App() {
     const { handleDelete } = onDelete();
-    const navigate = useNavigate();
     const foundPair = useAppSelector(state => state.foundPair)
     const [editingUser, setEditingUser] = useState<User | null>(null);
     const dispatch = useAppDispatch();
@@ -78,26 +78,26 @@ export default function App() {
         <React.Fragment>
         <Header>
             <ThemeSwitcher></ThemeSwitcher>
-            <button className={styles.logout} onClick={() => {navigate("/")}}>Выйти</button>
         </Header>
         <main className={styles.main}>
-        <div className={styles.usersMgmtPanel}>
-                <SearchUserForm onEditUser={handleEdit}></SearchUserForm>
-                <UsersList onEditUser={handleEdit}></UsersList>
-                <EditUser
-                user={editingUser}
-                isOpen={!!editingUser}
-                onClose={() => setEditingUser(null)}
-                onSave={handleSave}
-            />
-
+            <Greeting></Greeting>
+        <div className={styles.panels}>
+            <div className={styles.usersMgmtPanel}>
+                    <SearchUserForm onEditUser={handleEdit}></SearchUserForm>
+                    <UsersList onEditUser={handleEdit}></UsersList>
+                    <EditUser
+                    user={editingUser}
+                    isOpen={!!editingUser}
+                    onClose={() => setEditingUser(null)}
+                    onSave={handleSave}
+                />
             </div>
             <div className={styles.pairsMgmtPanel}>
                 <h3 className={styles.addPairHeader}>Добавить торговую пару</h3>
                 <AddPair></AddPair>
                 <SearchPair>
                     {(pair) => <div className={styles.pairButtons}>
-                         <button onClick={()=>{handlePairDeleted(foundPair.id)}} className={styles.deletePair}>❌</button>
+                        <button onClick={()=>{handlePairDeleted(foundPair.id)}} className={styles.deletePair}>❌</button>
                     </div>}
                 </SearchPair>
                 <div className={styles.pairsList}>
@@ -120,6 +120,7 @@ export default function App() {
                     </div>
                 </div>
             </div>
+        </div>
         </main>
         <Footer></Footer>
         </React.Fragment>

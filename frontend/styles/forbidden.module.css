@@ -1,0 +1,28 @@
+.header {
+    color: var(--text-color);
+}
+
+.forbidden {
+    display: flex;
+    padding: 2rem;
+    top: 40px;
+    gap: 48px;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+}
+
+.forbidden button {
+    padding: 1rem 2rem;
+    color: #fff;
+
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 25px;
+    background: #FF4820;
+    border-radius: 5px;
+    border: 0;
+    outline: none;
+    cursor: pointer;
+}

@@ -2,10 +2,16 @@
     flex: 1;
     display: flex;
     min-height: 100vh;
-    flex-direction: row;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 2rem;
+    
+}
+
+.panels {
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
 }
 
 .pairsList .scroll {
@@ -13,6 +19,19 @@
     min-height: 100px;
     max-height: 130px;
     overflow-y: auto;
+}
+
+.logout {
+    color: #fff;
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 15px;
+    background: #FF4820;
+    border-radius: 8px;
+    border: 0;
+    outline: none;
+    cursor: pointer;
 }
 
 .usersMgmtPanel, .pairsMgmtPanel {
@@ -47,6 +66,20 @@
 
 .inputBox input::placeholder {
     color: var(--placeholder-color);
+}
+
+.deletePair {
+    padding: 1px 4px;
+    color: #fff;
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 25px;
+    background: var(--primary-color-gray);
+    border-radius: 5px;
+    border: 0;
+    outline: none;
+    cursor: pointer;
 }
 
 .addPair .inputBox input {

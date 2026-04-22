@@ -1,0 +1,10 @@
+.container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999999;
+    flex-direction: column-reverse;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}

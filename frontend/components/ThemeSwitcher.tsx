@@ -1,20 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import * as React from "react";
 import styles from "../styles/themeSwitcher.module.css"
+import { useAppDispatch, useAppSelector } from "../hooks";
+import { setCurrentTheme } from "../store/currentTheme/currentTheme";
 
 export default function ThemeSwitcher() {
-    const [theme, setTheme] = useState<"light" | "dark">("dark");
+    const dispatch = useAppDispatch();
+    const theme = useAppSelector(state => state.currentTheme.theme);
+    console.log("Now theme is ", theme);
+    
     const animRef = useRef<HTMLDivElement | null>(null);
 
-    const applyTheme = (theme: "light" | "dark") => {
+    const applyTheme = (theme: string) => {
         const primaryColor = theme === 'light' ? '#ffffff' : '#000000';
         document.documentElement.style.setProperty('--primary-color', primaryColor);
         document.documentElement.setAttribute("data-theme", theme);
     };
 
     useEffect(() => {
-        const saved = (localStorage.getItem("theme") as "light" | "dark") || "dark";
-        setTheme(saved);
+        const saved = theme;
+        dispatch(setCurrentTheme(saved));
         applyTheme(saved);
         
         console.log("Theme loaded:", saved);
@@ -38,8 +43,7 @@ export default function ThemeSwitcher() {
 
         setTimeout(() => {
             applyTheme(newTheme);
-            localStorage.setItem("theme", newTheme);
-            setTheme(newTheme);
+            dispatch(setCurrentTheme(newTheme))
             console.log("Theme applied:", newTheme);
         }, 300);
     };

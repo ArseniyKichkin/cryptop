@@ -5,4 +5,48 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    position: relative;
+    padding: 20px;
+}
+
+.submitButtons {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+}
+
+.submitButtons button {
+    color: #fff;
+    padding: 10px 10px;
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 15px;
+    background: #FF4820;
+    border-radius: 8px;
+    border: 0;
+    outline: none;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 1050px) {
+
+    .submitButtons {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .submitButtons button {
+        padding: 15px 15px;
+        width: 50%;
+        height: 100%;
+        line-height: 30px;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        font-size: 30px;
+    }
 }

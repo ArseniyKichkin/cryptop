@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e8e8e8;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --border-color: #e0e0e0;
+  --message-user: #3b82f6;
+  --message-ai: #f1f3f5;
+
+  --font-family: 'Manrope', sans-serif;
+  --primary-color: #000000;
+  --max-height: 200px;
+  --pointer-color: red;
+  --gray-main: #322F36;
+  --primary-color-gray: #AAAAAA;
+  --secondary-color-gray: #2b2b2b;
+  --placeholder-color: #161616;
+  --container-height: 160px;
+  --text-color:  #000000;
+  --text-color-admin: #000000;
+  --max-width: 1200px;
+  --footer-height: 150px;
+  --button-font-weight: 600;
+  --form-border: #2d60b7;
+  --input-border: #4a5568;
+  --input-focus: #63b3ed;
+  --button-primary: #4a5568;
+  --list-item: #6b7fa0;
+  --button-hover: #a8b5c9;
+  --button-secondary: #718096;
+  --form-shade: rgba(0, 0, 0, 0.3);
+  --button-focus-shade: rgba(99, 179, 237, 0.1);
+  --button-hover-shade: rgba(0, 0, 0, 0.2);
+  --transition-duration: 0.5s;
+  --gradient-text: linear-gradient(89.97deg, #AE67FA 1.84%, #F49867 102.67%);
+  --gradient-bar: linear-gradient(103.22deg, #AE67FA -13.86%, #F49867 99.55%);
+/*  
+  --color-bg: #040C18;
+  --color-footer : #031B34;
+  --color-blog: #042c54;
+  --color-text: #81AFDD;
+  --color-subtext: #FF8A71; */
+}
+
+
+[data-theme="dark"] {
+  --primary-color: #ffffff;
+  --text-color: hsl(0, 0%, 100%);
+  --text-color-admin: hsl(0, 0%, 100%);
+  --placeholder-color: #dbdbdb;
+  --primary-color-gray: #555555;
+  --form-border: #2d3748;
+  --input-border: #4a5568;
+
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-tertiary: #3d3d3d;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --border-color: #404040;
+  --message-user: #0a84ff;
+  --message-ai: #2c2c2e;
+}

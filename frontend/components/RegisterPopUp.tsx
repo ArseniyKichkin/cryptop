@@ -3,13 +3,11 @@ import { useState } from 'react';
 import styles from '../styles/createAccountPopUp.module.css';
 
 interface RegisterPopUpProps {
-  isOpen: boolean;
   onClose: () => void;
   onSubmit: (username: string, login: string, password: string) => Promise<void>;
 }
 
 const RegisterPopUp: React.FC<RegisterPopUpProps> = ({
-  isOpen,
   onClose,
   onSubmit,
 }) => {
@@ -20,7 +18,7 @@ const RegisterPopUp: React.FC<RegisterPopUpProps> = ({
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  if (!isOpen) return null;
+  // if (!isOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
