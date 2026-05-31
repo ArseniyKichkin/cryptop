@@ -205,7 +205,7 @@ func main() {
 	mux.HandleFunc("/api/login", handler.LoginHandler)
 
 	c := cors.New(cors.Options{
-		AllowedOrigins:   []string{"http://158.160.181.151", "http://158.160.181.151:8080"},
+		AllowedOrigins:   []string{"http://localhost", "http://localhost:8080"},
 		AllowedMethods:   []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
 		AllowedHeaders:   []string{"Authorization", "Content-Type"},
 		AllowCredentials: true,

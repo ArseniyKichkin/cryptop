@@ -59,7 +59,7 @@ export default function UserProfile() {
     }
 
     const handleSellAsset = async (pairID: number, amount: number) => {        
-        try {const response = await usersAPI.authFetch(`http://158.160.181.151:8081/api/sell-asset`, {
+        try {const response = await usersAPI.authFetch(`http://localhost:8081/api/sell-asset`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
